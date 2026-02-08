@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Jigsaw Puzzle</h1>
+        <div class="controls">
+            <button id="newGameBtn">New Game</button>
+            <label class="file-label">
+                Load Image
+                <input type="file" id="imageInput" accept="image/*">
+            </label>
+        </div>
+        <div id="dropZone" class="drop-zone">
+            <canvas id="puzzleCanvas"></canvas>
+            <div id="dropOverlay" class="drop-overlay hidden">Drop image here</div>
+        </div>
+        <div id="winMessage" class="win-message hidden">
+            You solved it!
+            <a href="valentine.html" id="clickHereBtn" class="click-here-btn">Click Here</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

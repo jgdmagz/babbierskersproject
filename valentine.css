@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a0a1e;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Floating hearts background --- */
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -60px;
+    font-size: 24px;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+    }
+}
+
+/* --- Main container --- */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+}
+
+.container.hidden {
+    display: none;
+}
+
+/* --- Title --- */
+.title {
+    font-size: 3rem;
+    color: #ff4d6d;
+    text-shadow: 0 0 20px #ff4d6d88, 0 0 60px #ff4d6d44;
+    line-height: 1.4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 14px;
+}
+
+.title.pulse-active {
+    animation: titlePulse 2s ease-in-out infinite alternate;
+}
+
+/* --- Word-by-word reveal --- */
+.word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px) scale(0.5);
+    animation: wordReveal 0.7s ease-out forwards;
+    animation-delay: calc(var(--i) * 0.5s + 0.3s);
+}
+
+@keyframes wordReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.5);
+        text-shadow: 0 0 0 transparent;
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.1);
+        text-shadow: 0 0 40px #ff4d6dcc, 0 0 80px #ff4d6d88;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        text-shadow: 0 0 20px #ff4d6d88, 0 0 60px #ff4d6d44;
+    }
+}
+
+@keyframes titlePulse {
+    from {
+        text-shadow: 0 0 20px #ff4d6d88, 0 0 60px #ff4d6d44;
+        transform: scale(1);
+    }
+    to {
+        text-shadow: 0 0 40px #ff4d6dcc, 0 0 80px #ff4d6d88;
+        transform: scale(1.03);
+    }
+}
+
+.title.celebrate {
+    font-size: 4rem;
+    color: #ff6b81;
+    animation: celebrateBounce 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes celebrateBounce {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.1) rotate(2deg); }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ffb3c1;
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Buttons --- */
+.buttons {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.buttons.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+.btn {
+    padding: 16px 48px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 1px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: #fff;
+    box-shadow: 0 0 20px #ff4d6d88;
+}
+
+.btn-yes:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 40px #ff4d6dcc, 0 0 80px #ff4d6d66;
+}
+
+.btn-no {
+    background: #444;
+    color: #aaa;
+}
+
+/* --- Big heart on yes screen --- */
+.big-heart {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    animation: heartBeat 0.8s ease-in-out infinite;
+}
+
+.big-heart::before,
+.big-heart::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.big-heart::before {
+    top: -60px;
+    left: 0;
+}
+
+.big-heart::after {
+    top: 0;
+    left: 60px;
+}
+
+.big-heart {
+    background: #ff4d6d;
+    transform: rotate(-45deg);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.2); }
+}
+
+/* --- Burst hearts on yes --- */
+.burst-heart {
+    position: fixed;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 100;
+    animation: burstOut 1.5s ease-out forwards;
+}
+
+@keyframes burstOut {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(360deg);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .title.celebrate {
+        font-size: 2.8rem;
+    }
+
+    .btn {
+        padding: 14px 36px;
+        font-size: 1.1rem;
+    }
+
+    .big-heart {
+        width: 80px;
+        height: 80px;
+    }
+
+    .big-heart::before,
+    .big-heart::after {
+        width: 80px;
+        height: 80px;
+    }
+
+    .big-heart::before {
+        top: -40px;
+    }
+
+    .big-heart::after {
+        left: 40px;
+    }
+}
